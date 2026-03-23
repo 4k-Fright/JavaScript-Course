@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: cursive;
+            background: repeating-linear-gradient(
+                #fefefe,
+                #fefefe 28px,
+                #cfe3ff 29px
+            );
+            padding: 40px;
+            color: #333;
+        }
+        .book{
+            background: #fff9f3;
+            border: 8px solid #e0c1a0;
+            border-radius: 10px;
+            padding: 20px;
+            width: 350px;
+            box-shadow: o 4px 8px;
+        }
+        h2{
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 110px;
+            color: #5a3825;
+        }
+        input{
+            padding: 6px 10px;
+            border: 1px solid #d6bfa9;
+            border-radius: 6px;
+            background: #fffdf9;
+            box-shadow: inset 5px 0 5px;
+        }
+        button{
+            background: #ffd7a8;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        button:hover{
+            background: #ffc477;
+        }
+        button:active{
+            box-shadow: 0 5px;
+            transform: translateY(10px);
+        }
+        #contacts{
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 6px;
+            border-left: 8px solid #ffd7a8;
+            min-height: 80px;
+            line-height: 1.6;
+            box-shadow: -5px 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dictionary (object) in javascript</h1>
+    <p>In javascript an object is used to store data in key-value pairs.</p>
+
+    <div class="book">
+        <h2>  My contact Book</h2>
+
+        <input type="text" id="nameInput" placeholder="Enter Name">
+        <input type="text" id="numberInput" placeholder="Enter Phone Number">
+        <button onclick="addContact()">Add Contact</button>
+
+        <h3>saved Contacts:</h3>
+        <div id="contacts"></div>
+    </div>
+
+    <script>
+        // our dictionary objects
+        let contacts = {
+            "Fam" : "07087365635",
+            "Fright" : "09045523423",
+            "Butcher" : "09125567836"
+        };
+
+        // Function to display contacts
+        function showContact() {
+            let display = "";
+            for(let name in contacts) {
+                display += `<strong>${name}</strong>: ${contacts[name]} <br>`
+            }
+            document.getElementById("contacts").innerHTML = display;
+        }
+
+        // function to add new contact
+        function addContact() {
+            let name = document.getElementById("nameInput").value.trim();
+            let number = document.getElementById("numberInput").value.trim();
+
+            if(name === "" || number === ""){
+                alert("Please enter both name and phone number!");
+                return;
+            }
+
+        contacts[name] = number; // Add to dictionary
+        showContact();
+        document.getElementById("nameInput").value = "";
+        document.getElementById("numberInput").value = "";
+        }
+        showContact();
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .pink{
+            width: 100px;
+            height: 100px;
+            background: hotpink;
+            margin-top: 13px;
+        }
+        .blue{
+            background: lightblue;
+        }
+        .round{
+            border-radius: 50%;
+        }
+        .grow{
+            scale: 1.4;
+        }
+        .darkMode{
+            background: #000;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Classlist</h1>
+        <button id="modeBtn">Dark Mode</button>
+    </header>
+    <p>Every HTML element has something called ClassList - It's like a
+        bag that contains all the classes applied to that element.</p>
+        <p>You can add, remove or check classes using JavaScript</p>
+        <button id="btn">Click Me! 😌</button>
+        <div id="box" class="pink"></div>
+        <p>We can add multiple ClassList</p>
+        <div id="card"></div>
+        <button id="btn2">Click Me</button>
+
+        <p>We can toggle with a condition</p>
+        <button id="checkbtn">Check Status</button>
+        <div id="activeBox" class="active"></div>
+
+        <script>
+            // Add a class
+            document.getElementById("box").classList.add("blue");
+
+            // Remove class
+            document.getElementById("box").classList.remove("blue");
+
+            // Toggle a class - if it's there, remove it. If it's not there add it
+            document.getElementById("box").classList.toggle("blue");
+
+            // Contains class - checks if  an element has class, returns true or false
+            console.log(document.getElementById("box").classList.contains("pink"));
+
+            const button = document.getElementById("btn");
+            const box = document.getElementById("box");
+
+            button.addEventListener("click", () =>{
+                box.classList.toggle("blue")
+            })
+
+            const card = document.getElementById("card");
+            card.classList.add("pink","grow","round")
+
+            document.getElementById("card").classList.remove("round");
+            document.getElementById("card").classList.remove("grow");
+
+            const btn2 = document.getElementById("btn2")
+            
+            btn2.addEventListener("click", () =>{
+                card.classList.toggle("round");
+            })
+
+            const activeBox = document.getElementById("activeBox")
+            const checkbox = document.getSelection("checkbtn")
+
+            checkbtn.addEventListener("click", () => {
+                if (activeBox.classList.contains("active"))
+            {
+                activeBox.textContent = "This element is active";
+            }else{
+                activeBox.textContent = "This element is not active";
+            }
+            });
+
+            const modeBtn = document.getElementById("modeBtn")
+
+            modeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("darkMode")
+                modeBtn.textContent = "Light Mode";
+            })
+        </script>
+</body>
+</html>

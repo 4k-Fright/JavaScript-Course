@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .search-container{
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+        input{
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 6px;
+        }
+        .results{
+            margin-top: 50px;
+        }
+        .result-item{
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px;
+        }
+    </style>
+</head>
+<body>
+     <!-- using Array -->
+      <div class="search-container">
+        <h2>Search something</h2>
+        <input type="text" id="searchBox" placeholder="Type to search...">
+        <div class="results" id="results"></div>
+      </div>
+
+      <h3>Summary: What was used</h3>
+      <ul>
+        <li>Array &rarr; Items (holds the fruits)</li>
+        <li>Filter Method &rarr; to search through the array. It goes through every fruit in the Array</li>
+        <li>Event Listener &rarr; To detect typing in the search bar</li>
+        <li>DOM Manipulation &rarr; to show results on the page</li>
+        <li>includes(query) &rarr; checks if the typed text exists inside the fruit name</li>
+      </ul>
+      
+      <script>
+        // sample data to search from
+        const items = [
+            "Apple", "Banana", "Orange", "Mango", "Pineapple", "Watermelon", "Grapes"
+        ];
+        const searchBox = document.getElementById("searchBox");
+        const results = document.getElementById("results");
+
+        searchBox.addEventListener("keyup" , 
+        function() {
+            const query = searchBox.value.toLowerCase();
+            results.innerHTML = "";  // clear old results
+
+            const filtered = items.filter(item => item.toLowerCase().includes(query));
+
+            filtered.forEach(item => {
+                const div = document.createElement("div")
+                div.classList.add("result-item");
+                div.textContent = item;
+                results.appendChild(div);
+            })
+        })
+      </script>
+</body>
+</html>

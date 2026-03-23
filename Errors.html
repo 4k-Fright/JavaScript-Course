@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: linear-gradient(260deg, #ff69b4, #d66bff);
+        }
+        .title{
+            font-size: 40px;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(225, 225, 225, 0.6);
+            animation: pop 1.2s ease;
+        }
+        .btn{
+            background: white;
+            color: hotpink;
+            border: none;
+            padding: 9px 12px;
+            font-size: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(225, 20, 147, 0.68);
+            transition: 0.3s;
+            
+        }
+        .btn:hover{
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(225, 20, 147, 0.8);
+        }
+        .error-box{
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(225, 225, 225, 0.15);
+            border: 3px solid white;
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            /* margin-top: 40px; */
+            border-radius: 25px;
+            animation: fadeIn 0.8s ease forwards;
+            box-shadow: 0 0 25px rgba(225, 225, 225, 0.5);
+            text-align: center;
+
+        }
+        @keyframes fadeIn {
+            0%{
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            100%{
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes pop {
+            0%{
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100%{
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>JavaScript Errors ☠️</h1>
+    <p>Errors help you catch mistakes so your website won't just break quietly.</p>
+    <p>Errors happen when JavaScript doesn't understand what you are trying to do 👀</p>
+    <pre>
+        try{
+            try to run this 
+        }catch{
+            if something goes wrong, handle it here instead of crashing
+        }
+    </pre>
+        <h2>Types of Errors</h2>
+        <ol>
+            <li>
+                <h4>Syntax Errors</h4>
+                <p>You typed something wrong</p>
+                <pre>
+                    console.log("hello Everyone" // missing syntax 
+                </pre>
+            </li>
+            <li>
+                <h4>Reference Errors</h4>
+                <p>You are using something that doesn't exist</p>
+                <pre>
+                    console.log(name) // name is not defined
+                </pre>
+            </li>
+            <li>
+                <h4>Type Error</h4>
+                <p>You are using a value the wrong way</p>
+                <pre>
+                    let age = 20;
+                    age(); // age is not a function
+                </pre>
+            </li>
+
+        </ol>
+        <h1 class="title">Welcome😀</h1>
+        <p>Click the button to simulate to simulate an error</p>
+        <button id="testBtn" class="btn">Make an error </button>
+        <!-- Error box -->
+        <div class="error-box" id="errorBox">
+        <h2 >⚠️ Error 404: Ooops! Something went wrong 😕</h2>
+        <p id="errorMessage"></p>
+    </div>
+        <script>
+            try {
+                console.log(bolu);
+                
+            } catch (error) {
+                console.log("Error happened!");
+                
+            }
+            
+            const btn = document.getElementById("testBtn");
+            const box = document.getElementById("errorBox");
+            const msg = document.getElementById("errorMessage");
+
+            btn.addEventListener('click', ( )=>  {
+                try {
+                    console.log(bla);
+                    
+                } catch (error) {
+                    box.style.display = "block"
+                    msg.textContent = error.message;
+                }
+            })
+            const returnBtn = document.getElementById("returnBtn")
+            returnBtn.addEventListener(("click"), () => {
+                box.remove()
+            })
+
+            // Custom error
+            // you can create your own errors
+            throw new Error ("Something went wrong");
+            function createError(age) {
+                if (age > 18) {
+            throw new Error ("You are too young!");
+            }
+            return "Access granted!";
+        }
+        
+        try{
+            console.log("createError(5)");
+        }catch(error){
+            console.log(error.message);
+        }
+        // finally - it runs no matter what
+        try{
+            console.log("Trying......");
+        }catch (error) {
+            console.log("Error happened");
+        }finally{
+            console.log("I always run");
+        }
+
+        // Error Object 
+        try{
+            hello()
+        }
+        catch(error){
+            console.log(error.name);// type of error
+            console.log(error.message);//  what went wrong
+            console.log(error.stack);// where  it happened
+        }
+
+        try{
+            throw{
+                name: "Brownon's error",
+                message: "Something Very illegal Went Wrong",
+                code: 404,
+                time: Date.now()
+            };
+        } catch (error) {
+            console.log(error.name);
+            console.log(error.message);
+            console.log(error.stack);
+            console.log(error.stack);
+        }
+        try{
+            console.log(SitYourAssDown);
+            
+        }
+        catch(error){
+            let errorLog = {
+                type: error.name,
+                info: error .message,
+                line:error.stack
+            }
+            console.log("Sent to server: ", errorLog);
+            
+        }
+        </script>
+    
+</body>
+</html>

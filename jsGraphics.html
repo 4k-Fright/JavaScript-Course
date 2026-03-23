@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Graphics</title>
+
+    <style>
+        h1{
+            text-decoration: underline;
+            text-align: center;
+        }
+        canvas{
+            display: block;
+            margin: auto;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>JS Graphics</h1>
+    <p>HTML5 Canvas- is the foundation for animations, games, and visual effects.</p>
+
+    <p>JS Graphics means drawing shapes, images, charts, or animations on a web page using JS instead of just HTML & CSS</p>
+
+    <canvas id="myCanvas" width="400" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d"); // this creates a 2d drawing tool, like a paint brush
+
+        // draw a circle
+        ctx.beginPath(); // tells the browser to start a new drawing path
+        ctx.arc(200,200,50,0, Math.PI*2); // this draws a circle
+        //breakdown:
+        // 200 - x position (from left)
+        // 200 - y position (from top)
+        // 50 - radius
+        // 0 - start angle
+        // Math.PI*2 - end angle (full circle)
+        // Math.PI*2 = 360deg
+        ctx.fillStyle = "Purple"; //sets the bgColor of the shape
+        ctx.fill(); // fills the circle with the color you chose.
+        // ctx.stroke()
+        ctx.closePath(); //ends the current path
+
+
+        // Moving Circle
+        let x = 50;
+        let y = 200;
+        let dx = 2;
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+
+            ctx.beginPath();
+            ctx.arc(x,y,30,0, Math.PI*2);
+            ctx.fillStyle = "hotpink";
+            ctx.fill();
+            ctx.closePath();
+
+            x += dx;
+
+            if (x > canvas.width || x < 0) {
+                dx = -dx;
+                
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

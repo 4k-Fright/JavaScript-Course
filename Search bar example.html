@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+        body{
+            padding: 20px;
+            background: #f5f5f5;
+
+        }
+        .search-container{
+            max-width: 500px;
+            margin: auto;
+            text-align: center;
+
+        }
+        input[type="text"]{
+            width: 90%;
+            padding: 10px;
+            border-radius: 5%;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 6px;
+        }
+        .results{
+            margin-top: 20px;
+
+        }
+        .result-item{
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px;
+        }
+        .result-item img{
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+
+        }
+        .item-details{
+            text-align: left;
+        }
+        .item-details strong{
+            font-size: 1.1em;
+        }
+       
+
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <h2>search items</h2>
+        <input type="text" id="searchBox" placeholder="Type to search">
+        <div class="result" id="results"></div>
+    </div>
+
+
+
+
+<br>
+
+
+
+
+
+
+    <script>
+        const item = [
+            {
+                id: 1,
+                name: "Espresso", 
+                description: "Strong concentrated shot of coffee",
+                price: "$"+12.6,
+                img: "y"
+                
+
+            },
+
+            {
+                id: 2,
+                name: "Latte", 
+                description: "Espresso and steamed milk with a thin layer of foam", 
+                price:  "$"+20,
+                img:""
+            },
+    
+
+            {
+                id: 3,
+                name: "Cappuccino", 
+                description: "Combination of Espresso, steamed milk and foam.", 
+                price:  "$"+22.54,
+                img:""
+            },
+           
+
+            {
+                id: 4,
+                name: "French press", 
+                description: "coffee brewed by stepping it in hot water", 
+                price:  "$"+15.17,
+                img:""
+            }
+        ];
+
+        const searchBox = document.getElementById("searchBox");
+        const results = document.getElementById("results");
+
+        searchBox.addEventListener("keyup", function() {
+            const query = searchBox.value.toLowerCase();
+            results.innerHTML = "";
+
+            const filtered = item.filter(item => 
+                item.name.toLowerCase().includes(query)
+            );
+
+            filtered.forEach(item => { 
+                const div = document.createElement("div");
+                div.classList.add("result-item");
+                div.innerHTML = `
+                <img src="${item.img}" alt="${item.name}">
+                <div class="item-details">
+                    <strong>${item.name}</strong>
+                    <br>
+                    ${item.description}
+                    <br>
+                    price:${item.price}
+                    
+                </div>
+                `;
+                results.appendChild(div);
+            });
+        });
+        
+    </script>
+</body>
+</html>

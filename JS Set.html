@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align: center;
+            font-family: cursive;
+        }
+    </style>
+</head>
+<body>
+    <h1>Javascript Set</h1>
+    <p>A Set is like an Array, but it cannot contain duplicate values</p>
+
+    <script>
+
+        const mySet = new Set([12,34,67,34,12]);
+        console.log(mySet);
+        
+        // HOW TO CREATE A SET
+        // 1. Empty Set
+        const cars = new Set();
+
+        // 2. With Values
+        const numbers = new Set([10,20,30]);
+
+        // 3. Add items to a set using: add()
+        const luxuryCars = new Set();
+        luxuryCars.add("BMW");
+        luxuryCars.add("Benz");
+        luxuryCars.add("Chevrolet");
+        luxuryCars.add("Lamborghini");
+        luxuryCars.add("Tesla Cyber Truck");
+
+        console.log(luxuryCars);
+
+        // 4. Check if a value exist using: has()
+        console.log(luxuryCars.has("ferarri"));
+        console.log(luxuryCars.has("Benz"));
+
+        // 5. Remove an item using: delete()
+        luxuryCars.delete("Tesla Cyber Truck")
+        console.log(luxuryCars);
+
+        // We can cconver Set to Array
+        const nums = [1,2,2,3,4,4,5];
+        const uniqueNums = [new  Set(nums)]
+        console.log(uniqueNums);
+
+        // Real life scenario: using Set()
+        // imagine you collected student's names for attendance but some wrote their names twice.
+
+        const attendance = [
+            "Fright",
+            "Butcher",
+            "Ope",
+            "Fright",
+            "Jeremy",
+            "Virtue",
+            "Top Boy",
+            "BUtcher"
+        ]
+        const sortedAttendance = [new Set(attendance)];
+        console.log(sortedAttendance);
+    </script>
+</body>
+</html>

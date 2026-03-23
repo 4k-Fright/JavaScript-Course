@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f5f5f5;
+
+        }
+        .box{
+            background: white;
+            padding: 25px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+           
+        }
+        button{
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+
+
+        }
+        #result{
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>Username Checker</h3>
+        <input type="text" name="" id="username" placeholder="Enter a username">
+        <button onclick="checkUsername()">Check Availability</button>
+
+        <p id="result"></p>
+
+
+
+
+
+        <script>
+            const takenUsername = new Set (["ope","Samuel","Ayo","BAbatunde","Brownson"]);
+            function checkUsername() {
+                const enteredName = document.getElementById("username").value.toLowerCase();
+                const resultText = document.getElementById("result");
+                if(enteredName == ""){
+                    resultText.textContent = "Oga, enter your fucking name jhoor🤬!";
+                    resultText.style.color = "Orange";
+                    return;
+                }
+
+                // check if username exists
+                if(takenUsername.has(enteredName)){
+                    resultText.textContent = "Pesin dan carry this username already 😁";
+                }
+                else if (takenUsername.add(enteredName)){
+                    resultText.textContent = "your name dan enter register"
+                    resultText.style.color = "hotpink";
+                   }
+                else{
+                    resultText.textContent = "This Username dey available 🫡";
+                    resultText.style.color = "green";
+
+                    // Add new username to the set 
+                   
+                };
+            };
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 40px;
+            background: #f7f7f7;
+        }
+        h1{
+            color: #333;
+        }
+        button{
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            background: hotpink;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background: deeppink;
+        }
+        #output{
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            min-height: 60px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 5px;
+        }
+    </style>
+</head>
+<body>
+    JavaScript Popup Boxes
+    <p>There are 3 types of popup boxes in JavaScript</p>
+    <ol>
+        <li>Alert box</li>
+        <li>Confirm box</li>
+        <li>Prompt box</li>
+    </ol>
+
+    <button onclick="showAlert()">Show Alert</button>
+    <button onclick="showConfirm()">Show Confirm</button>
+    <button onclick="showPrompt()">Show Prompt</button>
+
+    <div id="output">Result will appear here</div>
+
+    <script>
+        function showAlert() {
+            alert("Yoo amigo ! This is an alert box");
+            document.getElementById("output").innerHTML = "You've just received an alert";
+        }
+
+        function showConfirm() {
+            let answer = confirm("Are you sure you want to continue");
+            
+            if (answer) {
+                document.getElementById("output").innerText = "You clicked ok";
+            }else{
+                document.getElementById("output").innerText = "You clicked cancel";
+            }
+        }
+
+        function showPrompt() {
+            let name = prompt("What is your name");
+
+            if(name) {
+                document.getElementById("output").innerHTML = "Hello " + name + "! 👋";
+            }else{
+                document.getElementById("output").innerText = "You didnt type anything";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<h1>JS Meta Programming</h1> 
+
+<p>Meta programming is writing a code that can manipulate, modify, or observe other code at runtime.</p>
+
+<p>In Js, this usually means working with objects, properties, and functions dynamically.</p>
+
+<p> It involves using the 'Reflect` and `Proxy APIs to create dynamic behavior.</p>
+
+<h2>Key Concept in JS Meta programming</h2>
+<p>There are 3 major tools:</p>
+
+<ul>
+    <li>
+        <p><b>Proxy</b></p>
+        <p>A proxy allows you to intercept and redefine operations on objects.</p>
+        <p>Example: reading, writing, deleting properties,function call security checks etc</p>
+    </li>
+    <li>
+        <p><b>Reflect</b></p>
+        <p>Reflect is a built-in object that provides methods for interacting with objects in a lower-level way often with proxies</p>
+        <p>It gives us methods like,get,set,deleteproperty,apply , etc....</p>
+    </li>
+    <li>
+        <p><b>Symbols</b></p>
+        <p>Symbols are unique identifiers, often used for defining hidden or internal properties and that other code won't accidentally overwrite.</p>
+    </li>
+</ul>
+
+<script>
+    // proxy
+    const person ={
+        name: "Divine",
+        age: 45
+    };
+    const handler = {
+        get(target, prop){
+            console.log(`property "${prop}" was accessed`);
+            return target[prop];
+        },
+        set(target, prop, value){
+            console.log(`property "${prop}" was set to ${value}`);
+            target[prop] = value;
+            return true;
+        }
+    };
+    const proxyPerson = new Proxy(person, handler);
+    console.log(proxyPerson.name);
+    proxyPerson.age = 53;
+</script>
+</body>
+</html>

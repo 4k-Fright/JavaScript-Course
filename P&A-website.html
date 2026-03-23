@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Login System</title>
+    <style>
+        body{
+            font-family: poppins, sans-serif;
+            background: linear-gradient(135deg, #0a3d62, #1e90ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+
+        }
+        .login-container{
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 25px;
+            box-sizing: 0 2px 15px rgba(0, 0, 0, 0.6);
+            width: 320px;
+            text-align: center;
+        }
+        h2{
+            color: #0a3d62;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+
+        }
+        button{
+            background: #0a3d62;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.5s all;
+
+        }
+        button:hover{
+            background: #1e90ff;
+        }
+        .output{
+            margin-top: 15px;
+            background: #e8f0fe;
+            color: #0a3d62;
+            padding: 10px;
+            border-radius: 8px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Mobile login</h2>
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="password" id="password" placeholder="Enter password">
+        <button onclick="loginUser()">login</button>
+
+        <div class="output" id="output"></div>
+
+
+
+
+
+
+
+        <script>
+            const users = [
+                {
+                    email: "bolu@gmail.com",
+                    password: "bolu 123",
+                    name: "bolu"
+                },
+                {
+                    email: " olamide@gmail.com",
+                    password: "olamide 123",
+                    name: "olamide"
+                },
+                {
+                    email: "opeyemi@gmail.com",
+                    password: "opeyemi 123",
+                    name: "opeyemi"
+
+                }
+            ];
+            function login(email,password) {
+                for(let user of users){
+                    if (user.email === email && user.password === password) {
+                        return `welcome back ${user.name}! Login Successful.`
+                    }
+                    
+                }
+                return `Invalid email or password!`
+                
+            }
+
+            // function with parameters
+            function loginUser() {
+                const email = document.getElementById("email").value.trim();
+                const passwordInput = document.getElementById("password").value.trim();
+                const output = document.getElementById("output");
+
+                const message = login(email, passwordInput);
+                output.textContent = message;
+
+            }
+        </script>
+    </div>
+</body>
+</html>

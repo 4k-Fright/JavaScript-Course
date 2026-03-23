@@ -1,0 +1,355 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JQuery</title>
+
+    <style>
+        body{
+            margin: 0;
+            background: #111;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .hero{
+            background: url('https://wallpapercave.com/wp/wp8827794.jpg');
+            background-size: cover;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 0 0 10px black;
+        }
+        .container{
+            padding: 20px;
+        }
+        .weapon{
+            background: #222;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .details{
+            display: none;
+            margin-top: 10px;
+            color: #bbb;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: none;
+        }
+        .gallery{
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .char{
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .char img{
+            width: 100%;
+            border-radius: 10px;
+            transition: .3s;
+        }
+        .char img:hover{
+            transform: scale(1.08);
+        }
+        .stat-box{
+            background: #222;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .stats{
+            display: none;
+            margin-top: 10px;
+        }
+        ul li{
+            padding: 8px 0;
+        }
+        section{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #222;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+        #loader{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            z-index: 9999;
+        }
+        .skull {
+            position: fixed;
+            font-size: 50px;
+            animation: fall 3s linear forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            0%{
+                top: -50px; transform: rotate(0deg); opacity: 1; 
+                }
+            100% { 
+                top: 100%; transform: rotate(360deg); opacity: 0; 
+            }
+        }
+
+
+    </style>
+</head>
+<div id="loader">
+    <h2>Loading COD....</h2>
+</div>
+<body>
+    <div class="hero">
+        CALL OF DUTY FAN PAGE
+    </div>
+
+    <section>
+    <nav style="background: #222; padding: 10px;">
+        <button id="menuBtn" style="padding: 10px; margin: 20px; border-radius: 6px;">🎮 Menu</button>
+
+        <ul id="navList" style="display: none; list-style: none; margin: 10px 0; padding: 0;">
+            <li>Home</li>
+            <li>Weapons</li>
+            <li>Operators</li>
+            <li>Stats</li>
+        </ul>
+    </nav>
+
+    <audio id="bgMusic" loop>
+        <source src="2019-10-30_-_Action_Rhythms_-_David_Fesliyan.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" style="padding: 10px; margin: 20px; border-radius: 6px;">▶ Play Music</button>
+
+    <audio id="clickSound">
+        <source src="mixkit-fast-double-click-on-mouse-275.wav">
+    </audio>
+
+    <audio id="gunSound">
+        <source src="clean-machine-gun-burst-98224.mp3">
+    </audio>
+
+    </section>
+
+    <div class="container">
+     
+        <h2>🔫 Weapons List</h2>
+
+        <input type="search" id="search" placeholder="Search weapons...">
+
+        <div class="weapon">
+            AK-47
+            <div class="details">
+                High damage, strong recoil, classic COD rifle.
+            </div>
+        </div>
+
+        <div class="weapon">
+            M4
+            <div class="details">
+                Accurate, stable, beginner friendly.
+            </div>
+        </div>
+
+        <div class="weapon">
+            MP5
+            <div class="details">
+                Fast fire rate, great close range.
+            </div>
+        </div>
+
+        <div class="weapon">
+            Sniper 50
+            <div class="details">
+                One-shot kill sniper rifle.
+            </div>
+        </div>
+
+        
+        <h2>COD Operators</h2>
+
+        <div class="gallery">
+            <div class="char" data-info="Ghost is a legendary operator known for stealth">
+            <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkTuTmdVd7_RSd7F629p5-GPbvsGr7Z98UJ-ebX3OBTT2_oElDtk50JkE&s">
+            <p>Ghost</p>
+            </div>
+
+            <div class="char" data-info="Captain prince is the leader of task force 141">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxObkkmIyfbdQBfJp0qGIY997N6iQxcbeKWXUW4A5uE0vnlcMmsz6oQtMiOf9f2rTpj4FJ5Sm7yQn824O7n3OdZ3vhgYXA3OjZGpFMmM3mog&s=10">
+                <p>Captain Price</p>
+            </div>
+
+            <div class="char" data-info="Soap is skilled in assault and close combat">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmMzo62y6CIvRk21vz82qrSugiEgXyhbMmWQUmph6gWn-ShSMVSNdVOPSW6yaSgjA2thMiKZ4Q-RR2-e3FIjPZEJZLVOH_nVS_8TMzveJQRA&s=10">
+                <p>Soap</p>
+            </div>
+
+            <div class="char" data-info="Farah is a freedom fighter and marksman">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXdIZVO3RI_hf4gGg_3zWWyPJ2XUzRBgJlhdwQnL3HXvUkc3wS3WWspyeIUT-1RDYq6v_NauUDP2scV3zsidQpK5uV-iIku67bvRwizTOy&s=10">
+                <p>Farah</p>
+            </div>
+        </div>
+
+       
+
+        <p id="charInfo" style="margin-top: 20px; font-size: 18px; display: none;"> </p>
+        
+
+        <h2>Weapon Stats</h2>
+
+        <div class="stat-box">
+            <h3 class="stat-title">AK-47</h3>
+            <div class="stats">
+                Damage:90 <br>
+                Range: 70 <br>
+                Recoil: High
+            </div>
+        </div>
+
+        <div class="stat-box">
+            <h3 class="stat-title">M4</h3>
+            <div class="stats">
+                Damage:65 <br>
+                Range: 80 <br>
+                Recoil: low
+            </div>
+        </div>
+
+        <div class="stat-box">
+            <h3 class="stat-title">MP5</h3>
+            <div class="stats">
+                Damage:60 <br>
+                Range: 40 <br>
+                Recoil: Medium
+            </div>
+        </div>
+
+        <div class="stat-box">
+            <h3 class="stat-title">KRM</h3>
+            <div class="stats">
+                Damage:60 <br>
+                Range: 40 <br>
+                Recoil: Medium
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script>
+        //Click to open/close weapon details
+        $(".weapon").click(function() {
+            $(this).find(".details").slideToggle();
+        })
+
+        //search filter
+        $("#search").keyup(function() {
+            let text = $(this).val().toLowerCase();
+
+            $(".weapon").each(function() {
+                let name = $(this).text().toLowerCase();
+                $(this).toggle(name.indexOf(text) >-1);
+            });
+        });
+
+        // Play gun sound on search
+        $("#search").keyup(function() {
+            $("#gunSound")[0].play();
+        });
+
+        // Character click reveal info
+        $(".char").click(function() {
+            let info = $(this).attr('data-info');
+
+            $("#charInfo").hide().text(info).fadeIn();
+        });
+
+        // Play click sound on images
+        $(".char").click(function() {
+            $("#clickSound")[0].play();
+        });
+
+        // Weapon stats slide down/up
+        $(".stat-title").click(function() {
+            $(this).next(".stats").slideToggle();
+        });
+
+        // Play click sound on stat titles
+        $(".stat-title").click(function() {
+            $("#clickSound")[0].play();
+        });
+
+        //Bg Music Play/Pause
+        $("#musicBtn").click(function() {
+            let Music = $("#bgMusic")[0];
+            if (Music.paused) {
+                Music.play();
+                $("#musicBtn").text("⏸ Pause Music");
+            } else {
+                Music.pause();
+                $("#musicBtn").text("▶ Play Music");
+            }
+        });
+
+        //Nav menu slide
+        $("#menuBtn").click(function() {
+            $("#navList").slideToggle();
+        });
+
+        //Preloader
+        $(window).on("load", function(){
+            $("#loader").fadeOut(900);
+        });
+
+        // Play click sound on buttons
+        $("button").click(function() {
+            $("#clickSound")[0].play();
+        });
+
+        // Play gunshot sound when opening weapons
+        $(".weapon").click(function() {
+            $("#clickSound")[0].play();
+        });
+
+
+        function dropSkull() {
+        let x = Math.random() * window.innerWidth;
+
+        let skull = $("<div class='skull'>💀</div>");
+        skull.css({ left: x + "px" });
+
+        $("body").append(skull);
+
+        setTimeout(() => skull.remove(), 1900);
+        }
+
+        setInterval(dropSkull, 900);
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image: url(/css/img.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background: linear-gradient(to bottom left, green, gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card{
+            border-top: 2px solid #ffffff75;
+            border-left: 2px solid #ffffff75;
+            background: transparent;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+
+
+            box-shadow: 5px 5px 12px #00000035;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="card">
+        <input type="checkbox" id="myCheckbox">
+        <label for="myCheckbox">Subscribe</label><br>
+
+        <input type="radio" id="paypalBtn" name="html">
+        <label for="paypalBtn">Paypal</label><br>
+
+        <input type="radio" id="mastercardBtn" name="html">
+        <label for="mastercardBtn">Mastercard</label><br>
+
+        <input type="radio" id="VisacardBtn" name="html">
+        <label for="VisacardBtn">visa</label><br><br><br>
+
+        <button id="clickMe">SUBMIT</button>
+
+        <p id="submitpara"></p>
+        <p id="result"></p>
+    </div>
+
+
+    <script>
+        const myCheckbox = document.getElementById("myCheckbox");
+
+        const paypalBtn = document.getElementById("paypalBtn");
+
+        const mastercardBtn = document.getElementById("mastercardBtn");
+
+        const VisacardBtn = document.getElementById("visacardBtn");
+
+        const clickMe = document.getElementById("clickMe");
+
+        const submitpara = document.getElementById("submitpara");
+
+        const result = document.getElementById("result");
+
+        clickMe.onclick = function () {
+            if (myCheckbox.checked) {
+                submitpara.textContent = 'you are subscribed'
+            }else{
+                submitpara.textContent = 'you havent subscribe'
+            }
+            if (paypalBtn.checked) {
+                result.textContent = 'you are paying with paypal'
+            }else if (mastercardBtn.checked) {
+                result.textContent = 'you are paying with mastercard'
+            }else if (VisacardBtn.checked) {
+                result.textContent = 'you are paying with visa card'
+            }
+        }
+    </script>
+
+</body>
+</html>

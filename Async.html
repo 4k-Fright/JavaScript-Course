@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Asynchronous</h1>
+    <p>Asynchronous means JavaScript can start something now, continue running other code and come back to finish it later</p>
+    <p>JavaScript is single-threaded (executes one thing at a time)</p>
+    <p>But sometimes tasks (like fetching data, waiting for a timer, or reading a file) takes time</p>
+    <p>JS uses Asynchronous programming to run long tasks without blocking other code</p>
+
+    <h3>How JS handles Asynchronous tasks</h3>
+    <p>JS mainly uses 3 tools</p>
+    <ul>
+        <li>Callbacks</li>
+        <li>Promises</li>
+        <li>Async/Await</li>
+    </ul>
+
+
+    <script>
+        // 1. Callbacks - It's a function passed into another function to run later
+        console.log("start");
+
+        setTimeout(function() {
+            console.log("This code runs after 5 seconds");
+        }, 5000);
+
+        console.log("End");
+
+        // 2. Promises -  It's like saying "i will get back to u later (success or failure)"
+        let promise = new Promise((resolve, reject) => {
+            let success = true;
+
+            if (success) {
+                resolve("Task Completed")
+            } else {
+                reject("Something went wrong")
+            }
+        });
+
+        promise.then(result => {
+            console.log(result);
+        }).catch(error =>{
+            console.log(error);
+        });
+    </script>
+</body>
+</html>

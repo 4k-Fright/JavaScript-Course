@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Javascript Modules</h1>
+    <p>A module is simply a javascript file that exports code (functions, variables, classes)
+        to another file that can import and use them
+    </p>
+
+    <p>It's like a seperate file that contains some code</p>
+    <ul>
+        <li>A file that contains maths function &rarr; math.js</li>
+    </ul>
+    <ul>
+        <li>Another file that uses those functions &rarr; app.js</li>
+    </ul>
+
+    <p>Instead of putting all code in one big file, we split the code into small files and connect them</p>
+    <ol>
+        <li>
+            <h2>Export &rarr; Give out something</h2>
+        </li>
+
+        <p>Example (maths.js)</p>
+
+        <pre>export function add(a,b){
+            return a = b;
+        }
+        </pre>
+
+        <p>These file has something useful. Other files can use it</p>
+    </ol>
+
+    <ol>
+        <li>
+            <h2>Import &rarr; Bring something in</h2>
+            <p>Examnple (app.js)</p>
+            <pre>
+                import (add) from "./maths.js";
+                console.log(add(2,3))
+            </pre>
+
+            <p>This file is trying to use what that other file gave out</p>
+        </li>
+    </ol>
+    <p>So <b>math.js</b> gives the function out, while <b>app.js</b> takes it and uses it</p>
+
+    <h1>Two Kinds of exports</h1>
+    <ol>
+        <li>Named export</li>
+        <p>you can export multiple things:</p>
+        <pre>
+            export function add () {}
+            export function subtract() {}
+            export const PI = 3.14;
+        </pre>
+        <p>Importing them:</p>
+        <pre>
+            import {add, subtract, PI} from "./maths.js"
+        </pre>
+        <li>Default export</li>
+        <p>Export one main thing from the file, only one default per file:</p>
+        <pre>
+            export default function multiply (a,b){
+                return a*b;
+            }
+        </pre>
+        <p>Importing:</p>
+        <pre>
+            import multiply from "./maths.js";
+        </pre>
+    </ol>
+    <h2>Dynamic Import</h2>
+    <p>this let's you import a module only when you need it</p>
+    <ul>
+        <li>Loads less JS at first</li>
+        <li>Makes your site faster</li>
+        <li>Import features only when triggered (button, click condition etc.)</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Parameters & Arguments</h1>
+
+    <input type="text" id="input" placeholder="ur mame mf">
+    <button onclick="Action()">Enter</button>
+    <p id="output"></p>
+
+
+
+    <script>
+        function greet(name) {
+            console.log("Hello " + name + "!");
+            
+        }
+        greet("ope")
+        greet("joy")
+
+        function pickColor(color) {
+            console.log("my favourite color is" + color);
+            
+        }
+        pickColor("red")
+        pickColor("black")
+
+         function talk(name,color) {
+            console.log("My name is " + name + " my favourite color is " + color);
+            
+        }
+        talk("ope","blue")
+
+        function add(a,b) {
+            console.log(a+b);
+            
+        }
+        add(40,6)
+        add(5,9)
+
+
+        function multiply(a,b) {
+            console.log(a*b);
+            
+        }
+        multiply(4,6)
+        multiply(9,1)
+
+        function reminder(a,b) {
+            console.log(a%b);
+            
+        }
+        reminder(60,5)
+
+        function add(a,b) {
+            console.log(a+b);
+            
+        }
+        add(6,5)
+
+        function divide(a,b) {
+            console.log(a/b);
+            
+        }
+        reminder(6,2)
+
+
+        function Description(name,age) {
+            console.log(name + " is " + age + " years old");
+            
+        }
+        Description("Tola", 22);
+        Description("Star",99)
+
+
+        //returning value
+
+        function divide(e,m) {
+            return "result "+ e/m;
+
+        }
+        console.log(divide(7,8));
+        console.log(divide(50,7));
+
+
+        function getReminder(u,p) {
+            return u%p
+        }
+        let result = getReminder(90,8)
+        console.log(result);
+
+
+        //Defult parameter
+        function greeting(name = "Guest") {
+            console.log("Welcom to our hotel" + name);
+            
+        }
+        greeting()
+        greeting("ope")
+
+
+
+
+
+            
+        
+        function Action(name = "Guest") {
+            let input = document.getElementById("input").value;
+            let output =  document.getElementById("output");
+            output.textContent = "Welcome to our lounge " + input;
+
+            
+        }
+        function FullName(firstName,LastName) {
+            console.log("Your Name is " + firstName + " " + LastName);
+        }
+        FullName("Rip","Hunter")
+
+
+        // Using ,Variable as an Argument
+
+        function showLanguange(Language) {
+            console.log("You are learning" + Language);
+            
+        }
+        let myLanguage = "JavaScript";
+        showLanguange(myLanguage);
+
+        // conditional Use
+
+        function checkweather(temp) {
+            if (temp > 30) {
+                console.log("It's hot Outside 🥵");
+                
+            } else{
+                console.log("It's cool Outside 😁");
+                
+            }
+
+        }
+        checkweather(23)
+        checkweather(32)
+    </script>
+</body>
+</html>
